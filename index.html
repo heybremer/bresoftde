@@ -1,212 +1,166 @@
-<!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8">
-<title>Bresoft Startseite</title>
-<meta name="description" content="Bresoft entwickelt Plugins und richtet Shop, Warenwirtschaft und Prozesse ein. Von der ersten Analyse bis zum laufenden Verkauf.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
-<style>
-:root{--night:#15100d;--night2:#201814;--paper:#f5f5f0;--white:#fff;--ink:#1b1613;--soft:#655d57;--pale:#f3ece5;--dim:#b8aca3;--acc:#c9552b;--glow:#f0965f;--line:#dedcd4;--dline:#3a2e27}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;color-scheme:light}
-h1,h2,h3,p,ul{margin:0;padding:0}h1,h2,h3{font-weight:400;letter-spacing:-.035em;line-height:1.05;text-wrap:balance}
-h2{font-size:clamp(34px,5vw,60px)}h3{font-size:23px;letter-spacing:-.02em;line-height:1.2}
-a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
-svg{display:block}.art{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}.art .f{fill:var(--acc);stroke:none}.art .h{stroke:var(--acc);stroke-width:2}
-.w{max-width:1240px;margin:auto;padding-inline:max(20px,4vw)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;background:var(--acc);color:#fff;border:0;border-radius:3px;font-weight:500;text-decoration:none;box-shadow:inset 0 1px #ffffff40}.btn:hover{background:#b54822}
-.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:13px}
-/* nav */
-nav{position:sticky;top:0;z-index:9;background:#000;color:var(--pale);border-bottom:1px solid var(--dline)}
-nav .w{display:flex;align-items:center;gap:28px;height:68px}
-.logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:500;text-decoration:none;letter-spacing:-.02em}
-nav ul{display:flex;gap:26px;list-style:none;margin:auto}nav li a{text-decoration:none;font-size:15px;color:var(--dim);padding:12px 0}nav li a:hover{color:#fff}
-/* hero */
-.hero{position:relative;background:#000;color:var(--pale);overflow:hidden;height:clamp(620px,calc(100vh - 68px),900px)}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.hero .txt{position:relative;height:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-bottom:40px}
-h1{font-size:clamp(42px,5.4vw,76px);max-width:9.2em}h1 span{display:block;min-height:2.1em;transition:opacity .35s}
-.hero p.lead{font-size:18px;color:#d9cdc4;max-width:27em;margin:24px 0 30px}
-#stop{position:absolute;left:max(20px,calc((100vw - 1240px)/2 + 4vw));bottom:20px;background:#000;border:1px solid #4d382d;color:var(--dim);font-size:14px;min-height:44px;padding:0 14px;border-radius:3px}#stop:hover{color:#fff}
-/* strip */
-.strip{background:#000;color:var(--dim);border-top:1px solid var(--dline)}
-.strip .w{display:flex;flex-wrap:wrap;gap:8px 34px;justify-content:center;padding-block:20px;font-size:15px}.strip b{color:var(--pale);font-weight:500}
-/* 360 */
-.sec{padding-block:clamp(64px,9vw,120px)}
-.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 60px;align-items:end;margin-bottom:clamp(32px,4vw,56px)}.top p{color:var(--soft);font-size:17px;max-width:34em}
-.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px max(20px,calc((100vw - 1240px)/2 + 4vw)) 20px;scrollbar-width:none}
-.rail>li{flex:none;width:min(290px,78vw);min-height:390px;scroll-snap-align:center;list-style:none;border-radius:6px;color:var(--pale);padding:22px;display:flex;flex-direction:column;background:radial-gradient(120% 70% at 50% 0,#a94a26,#4b2415 55%,#1d1410)}
-.rail svg{width:100%;height:170px;margin-bottom:auto;color:#ffd9c2}.rail .f{fill:#ffb68c}.rail .h{stroke:#ffb68c}.rail p{font-size:15px;color:#e2d5cb;margin-top:8px}
-.ctl{display:flex;gap:10px;justify-content:center;margin-top:10px}.ctl button{width:46px;height:46px;border:1px solid #bdb8ae;background:none;border-radius:3px;font-size:20px}.ctl button:hover{border-color:var(--acc);color:var(--acc)}
-/* plugins */
-.plug{background:var(--white)}.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line)}
-.four article{padding:28px 24px 34px;border-left:1px solid var(--line)}.four article:first-child{border:0}.four svg{width:100%;height:150px;margin-bottom:26px;color:#8b8179}.four p{color:var(--soft);margin-top:10px;font-size:15px}
-.shelf{margin-top:20px;border:1px solid var(--line);padding:24px;display:flex;gap:16px 40px;align-items:center;justify-content:space-between;flex-wrap:wrap}.shelf p{color:var(--soft);max-width:46em}.shelf b{color:var(--ink);font-weight:500}
-/* leistungen */
-.dark{background:var(--night);color:var(--pale)}.dark .top p{color:var(--dim)}
-.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.six article{background:linear-gradient(180deg,#33241c,var(--night2) 60%);border:1px solid var(--dline);border-radius:6px;padding:26px;display:flex;flex-direction:column}
-.six article:nth-child(3n+2){transform:translateY(34px)}.six{padding-bottom:34px}
-.six svg{height:104px;width:150px;color:#a78f80;margin-bottom:26px}.six ul{list-style:none;margin-top:14px;color:var(--dim);font-size:15px}.six li{padding:7px 0;border-top:1px solid var(--dline)}
-/* ablauf */
-.steps{display:grid;gap:18px}.steps article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--night);color:var(--pale);border-radius:6px;overflow:hidden}
-.steps .t{padding:clamp(26px,4vw,52px)}.steps h3{font-size:clamp(28px,3vw,38px)}.steps p{color:var(--dim);margin-top:14px;max-width:32em}
-.steps .m{background:radial-gradient(90% 120% at 100% 100%,#8a3d20,#2b1c15 70%);padding:clamp(22px,3vw,40px);display:grid;align-content:center}
-.sheet{background:#17110e;border:1px solid #5a4032;border-radius:6px;padding:6px 18px;font-size:14px}.sheet div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid #35281f}.sheet div:first-child{border:0;color:#fff}.sheet span{color:#ffb68c;text-align:right}
-/* pakete */
-.pk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}.pk>div>p{color:var(--soft);margin:18px 0 30px;max-width:32em;font-size:17px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tabs button{text-align:left;padding:14px 16px;min-height:72px;background:#eceae3;border:1px solid transparent;border-radius:4px;color:#5c544e;line-height:1.35}.tabs small{display:block;font-size:13px}
-.tabs [aria-selected=true]{background:#fff;color:var(--ink);border-color:var(--acc)}.tabs [aria-selected=true] small{color:var(--acc)}
-.card{background:#fff;border-radius:6px;padding:14px 14px 28px;box-shadow:0 24px 50px -24px #5a2f1c66}
-.card .pic{height:250px;border-radius:4px;background:radial-gradient(110% 90% at 50% 100%,#e8834e,#8f3d1e 50%,#27170f);display:grid;place-items:center;color:#ffe4d3}.card svg{height:180px;width:260px}.card .f{fill:#ffc9a8}.card .h{stroke:#fff}
-.card h3{margin:22px 10px 8px}.card>p{margin-inline:10px;color:var(--soft)}.card ul{margin:14px 10px 20px;list-style:none}.card li{padding:8px 0;border-top:1px solid var(--line)}.card .btn{margin-left:10px}
-/* faq */
-.faq .w{max-width:860px}.faq h2{text-align:center;margin-bottom:44px}
-details{background:var(--night2);border:1px solid var(--dline);border-radius:4px;margin-bottom:12px}summary{list-style:none;cursor:pointer;padding:19px 22px;font-weight:500;font-size:17px;display:flex;justify-content:space-between;gap:20px}summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--glow);font-size:22px;line-height:1}details[open] summary::after{content:"–"}details p{padding:0 22px 22px;color:#cfc3ba;max-width:44em}
-/* footer */
-footer{background:radial-gradient(70% 90% at 78% 70%,#dd7443,#b9471f 60%,#a83f1b);color:#fff;position:relative;overflow:hidden}
-footer .cta{text-align:center;padding-block:clamp(64px,9vw,120px) 56px}footer .cta p{font-size:18px;margin:18px auto 28px;max-width:32em}
-form{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:720px;margin:auto}label{flex:1 1 210px;text-align:left;font-size:14px}
-input,select{display:block;width:100%;height:48px;margin-top:6px;border:1px solid #ffffff80;border-radius:3px;background:#8a3215;color:#fff;font:inherit;padding:0 14px}input::placeholder{color:#f5d5c6}
-form .btn{background:#fff;color:#7d2c10;align-self:flex-end;height:48px}form .btn:hover{background:#ffeadf}output{display:block;min-height:26px;margin-top:14px}
-.cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px;border-top:1px solid #ffffff55;padding-block:36px}.cols ul{list-style:none}.cols li a{display:inline-block;padding:6px 0;text-decoration:none}.cols li a:hover{text-decoration:underline}.cols b{font-weight:500}
-@media(max-width:900px){.hero{height:auto;padding-bottom:min(84vw,600px)}.hero img{inset:auto 0 0;height:min(96vw,680px);mask-image:linear-gradient(transparent,#000 22%)}.hero .txt{height:auto;padding-block:52px 0}h1 span{min-height:2.1em}#stop{bottom:12px}nav ul{display:none}nav .btn{margin-left:auto}.top,.pk,.steps article{grid-template-columns:minmax(0,1fr)}.four,.six{grid-template-columns:1fr 1fr}.four article:nth-child(3){border-left:0}.four article:nth-child(n+3){border-top:1px solid var(--line)}.six article:nth-child(n){transform:none}.six{padding:0}.cols{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.four,.six{grid-template-columns:minmax(0,1fr)}.four article:nth-child(n+2){border-left:0;border-top:1px solid var(--line)}.tabs button{padding:12px}.card svg{width:200px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-</style></head><body>
-<nav aria-label="Hauptnavigation"><div class="w"><a class="logo" href="#start"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path fill="#c9552b" d="M2 2h10v5a3 3 0 0 1 0 6v5H2z"/><path fill="#f3ece5" d="M14 8h10v16H8v-4h6v-5a5 5 0 0 0 0-7z"/></svg>Bresoft</a>
-<ul><li><a href="#plugins">Plugins</a></li><li><a href="#commerce">360° E-Commerce</a></li><li><a href="#leistungen">Leistungen</a></li><li><a href="#ablauf">Ablauf</a></li><li><a href="#pakete">Pakete</a></li><li><a href="#faq">FAQ</a></li></ul><a class="btn" href="#kontakt">Projekt anfragen</a></div></nav>
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bresoft entwickelt individuelle Software, KI-Agenten, Plugins und vernetzte E-Commerce-Lösungen für Unternehmen.">
+  <meta name="theme-color" content="#0b3868">
+  <title>Bresoft – KI, Software & E-Commerce</title>
+  <link rel="icon" href="logo.webp" type="image/webp">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="wrap nav-row">
+    <a class="brand" href="#start" aria-label="Bresoft Startseite"><img src="logo.webp" width="183" height="72" alt="Bresoft"></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" id="menu-toggle"><span class="menu-lines" aria-hidden="true"></span><span class="sr-only">Menü öffnen</span></button>
+    <nav id="primary-nav" aria-label="Hauptnavigation">
+      <a href="#leistungen">Lösungen</a><a href="#ki">KI-Mitarbeiter</a><a href="#commerce">E-Commerce</a><a href="#plugins">Plugins</a><a href="#ablauf">Unternehmen</a>
+      <a class="btn nav-cta" href="#kontakt">Projekt besprechen <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero" id="start">
+  <div class="hero-visual" aria-hidden="true"><img src="hero.webp" alt="" width="1920" height="1080" fetchpriority="high"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-content">
+      <p class="eyebrow"><span class="dot"></span> KI · SOFTWARE · E-COMMERCE</p>
+      <h1>Wir entwickeln Software.<br><span>Wir automatisieren Zukunft.</span></h1>
+      <p class="lead">Individuelle Software, intelligente KI-Agenten und vernetzte E-Commerce-Lösungen. Für Unternehmen, die digital mehr erreichen möchten.</p>
+      <div class="actions"><a class="btn btn-primary" href="#kontakt">Projekt besprechen <span aria-hidden="true">↗</span></a><a class="btn btn-outline" href="#leistungen">Lösungen entdecken <span aria-hidden="true">↓</span></a></div>
+    </div>
+    <div class="hero-diagram" aria-label="Beispiel für vernetzte Systeme">
+      <span class="diagram-caption"><span class="status-dot"></span> VERNETZTE SYSTEME</span>
+      <div class="diagram-flow"><span>KI-Agenten</span><span>Software</span><span>E-Commerce</span></div>
+      <div class="diagram-result"><span>→</span><div><strong>Ein digitaler Workflow</strong><small>Prozesse, Daten und Systeme verbinden</small></div></div>
+    </div>
+  </div>
+</section>
+<section class="tech-strip" aria-label="Technologien und Plattformen"><div class="wrap tech-inner"><p>Technologien & Plattformen</p><div class="tech-list"><span>JTL</span><span>Shopify</span><span>Shopware</span><span>WooCommerce</span><span>Amazon</span><span>vLLM</span></div></div></section>
 
-<header class="hero" id="start"><img src="hero.webp" alt="Softwareentwickler von hinten, arbeitet im Dunkeln am Laptop"><canvas id="code" aria-hidden="true"></canvas>
-<div class="txt w"><h1>Ein Team für <span id="rot">Ihren ganzen E-Commerce</span></h1><p class="lead">Bresoft entwickelt Plugins und richtet Shop, Warenwirtschaft und Prozesse ein. Von der ersten Analyse bis zum laufenden Verkauf.</p><a class="btn" href="#kontakt">Projekt anfragen</a></div>
-<button id="stop">Animation anhalten</button></header>
-<div class="strip"><div class="w"><span>Wir arbeiten mit</span><b>JTL-Shop</b><b>JTL-Wawi</b><b>Shopware</b><b>Shopify</b><b>WooCommerce</b><b>Amazon</b><b>eBay</b></div></div>
+<section class="section" id="leistungen">
+  <div class="wrap">
+    <div class="section-head"><div><p class="eyebrow blue">Unsere Lösungen</p><h2>Technologie, die Ihr Geschäft weiterbringt.</h2></div><p>Von der ersten Idee bis zum laufenden Betrieb: Wir verbinden individuelle Entwicklung, Automatisierung und digitalen Handel.</p></div>
+    <div class="solution-grid">
+      <article class="solution featured"><div class="solution-icon"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 5v22M5 10l22 12M5 22 27 10M5 10v12M27 10v12M16 5 5 10m11-5 11 5M5 22l11 5 11-5" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="16" r="4" fill="currentColor"/></svg></div><h3>KI & Automatisierung</h3><p>Weniger manuelle Arbeit. Mehr Zeit für das Wesentliche.</p><ul><li>Individuelle LLM-Systeme</li><li>KI-Agenten & digitale Mitarbeiter</li><li>Lokale KI-Infrastruktur</li><li>Prozessautomatisierung</li></ul><a href="ki-automatisierung.html" class="text-link">KI-Lösungen entdecken <span>↗</span></a></article>
+      <article class="solution"><div class="solution-icon"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m11 9-7 7 7 7m10-14 7 7-7 7M18 5l-4 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Softwareentwicklung</h3><p>Software, die zu Ihren Abläufen passt – nicht umgekehrt.</p><ul><li>Individuelle Web- & Mobile-Apps</li><li>Plugins & Erweiterungen</li><li>API- und ERP-Integration</li><li>UI/UX, IT-Sicherheit & Support</li></ul><a href="softwareentwicklung.html" class="text-link">Softwarelösungen entdecken <span>↗</span></a></article>
+      <article class="solution"><div class="solution-icon"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 13h24l-3 15H7L4 13Zm5 0 4-9m10 9-4-9M11 20h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>E-Commerce & Wachstum</h3><p>Shops, Warenwirtschaft und Marketing als ein System.</p><ul><li>JTL, Shopify, Shopware & WooCommerce</li><li>Marktplätze & Warenwirtschaft</li><li>Google Ads, Meta Ads & SEO</li><li>Conversion & laufende Betreuung</li></ul><a href="e-commerce.html" class="text-link">E-Commerce entdecken <span>↗</span></a></article>
+    </div>
+  </div>
+</section>
 
-<section class="sec plug" id="plugins"><div class="w"><div class="top"><h2>Plugins, die Ihrem Shop fehlen</h2><p>Unser Schwerpunkt: Erweiterungen, die sich sauber in Ihre Plattform einfügen und auch nach dem nächsten Update funktionieren.</p></div><div class="four" id="four"></div>
-<div class="shelf"><p><b>Plugin-Katalog.</b> Hier erscheinen die fertigen Bresoft-Plugins mit Plattform, Version, Preis und Dokumentation.</p><a class="btn" href="#kontakt">Plugin-Idee besprechen</a></div></div></section>
+<section class="section agent-section" id="ki">
+  <div class="wrap">
+    <div class="section-head"><div><p class="eyebrow mint">KI für Unternehmen</p><h2>Ihre neuen digitalen Mitarbeiter.</h2></div><p>KI-Agenten unterstützen Ihr Team bei wiederkehrenden Aufgaben. Sie entscheiden, wie viel automatisiert wird und wann Menschen freigeben.</p></div>
+    <div class="agent-grid">
+      <div>
+        <div class="agent-options" id="agent-options" aria-label="Anwendungsbeispiele">
+          <button type="button" class="agent-option active" aria-pressed="true" data-agent="support"><span class="agent-symbol">✦</span><span><strong>Kundenservice</strong><small>Anfragen verstehen und vorbereiten</small></span><span aria-hidden="true">↗</span></button>
+          <button type="button" class="agent-option" aria-pressed="false" data-agent="sales"><span class="agent-symbol">↗</span><span><strong>Vertrieb</strong><small>Leads analysieren und priorisieren</small></span><span aria-hidden="true">↗</span></button>
+          <button type="button" class="agent-option" aria-pressed="false" data-agent="finance"><span class="agent-symbol">≡</span><span><strong>Buchhaltung</strong><small>Belege und Rechnungen vorbereiten</small></span><span aria-hidden="true">↗</span></button>
+          <button type="button" class="agent-option" aria-pressed="false" data-agent="warehouse"><span class="agent-symbol">▣</span><span><strong>Lager & Logistik</strong><small>Bestand und Bestellungen prüfen</small></span><span aria-hidden="true">↗</span></button>
+          <button type="button" class="agent-option" aria-pressed="false" data-agent="marketing"><span class="agent-symbol">◎</span><span><strong>Marketing</strong><small>Kampagnen und Kennzahlen analysieren</small></span><span aria-hidden="true">↗</span></button>
+          <button type="button" class="agent-option" aria-pressed="false" data-agent="knowledge"><span class="agent-symbol">⌘</span><span><strong>Unternehmenswissen</strong><small>Informationen im Unternehmen finden</small></span><span aria-hidden="true">↗</span></button>
+        </div>
+        <a class="btn btn-primary agent-cta" href="#kontakt" data-topic="KI & Automatisierung">KI-Pilotprojekt besprechen <span>↗</span></a>
+      </div>
+      <article class="demo" aria-label="Interaktive KI-Agenten-Simulation">
+        <div class="demo-top"><span><span class="status-dot"></span> Agent Workspace</span><span class="demo-tag">INTERAKTIVE DEMO</span></div>
+        <div class="demo-body" aria-live="polite">
+          <div class="demo-title"><div class="demo-avatar">BS</div><div><p>KI-Agent</p><h3 id="agent-title">Kundenservice</h3></div></div>
+          <div class="demo-message"><small>BEISPIELAUFGABE</small><p id="agent-request">Eine Kundenanfrage zur Lieferzeit vorbereiten.</p></div>
+          <div class="demo-process" id="agent-process"><div><span>✓</span> Anfrage und Kundendaten zuordnen</div><div><span>✓</span> Lieferstatus im System prüfen</div><div><span>✓</span> Antwortentwurf erstellen</div></div>
+          <div class="demo-output"><span id="agent-status" class="status-pill">Zur Prüfung bereit</span><p id="agent-result">Antwortentwurf mit aktuellem Lieferstatus und nächstem Schritt.</p></div>
+          <button type="button" class="demo-button" id="demo-run">Beispielablauf simulieren <span>→</span></button>
+          <p class="demo-note" id="demo-note">Simulation mit Beispieldaten, keine Live-Verbindung zu Ihren Systemen.</p>
+        </div>
+      </article>
+    </div>
+    <div class="agent-benefits"><div><b>Private KI</b><span>Option für eigene Server und kontrollierte Datenflüsse</span></div><div><b>Integrierte Workflows</b><span>Anbindung an vorhandene Systeme nach Prüfung</span></div><div><b>Menschliche Kontrolle</b><span>Freigaben, Rollen und nachvollziehbare Prozesse</span></div></div>
+  </div>
+</section>
 
-<section class="sec" id="commerce" style="padding-bottom:72px"><div class="w"><div class="top"><h2>360° E-Commerce aus einer Hand</h2><p>Ein Shop allein verkauft noch nicht. Wir verbinden jede Station, damit Bestand, Bestellung und Rechnung zusammenpassen.</p></div></div><ul class="rail" id="rail" tabindex="0" aria-label="Stationen im E-Commerce"></ul><div class="ctl"><button id="prev" aria-label="Vorherige Station">←</button><button id="next" aria-label="Nächste Station">→</button></div></section>
-
-<section class="sec dark" id="leistungen"><div class="w"><div class="top"><h2>Alles, was Ihr Geschäft digital braucht</h2><p>Sechs weitere Leistungen, einzeln buchbar oder als Teil eines Gesamtprojekts.</p></div><div class="six" id="six"></div></div></section>
-
-<section class="sec" id="ablauf"><div class="w"><div class="top"><h2>In vier Schritten zum laufenden System</h2><p>Sie wissen jederzeit, woran wir arbeiten, was als Nächstes kommt und was es kostet.</p></div><div class="steps" id="steps"></div><p style="font-size:14px;color:var(--soft);margin-top:14px">Beispielprojekt zur Veranschaulichung</p></div></section>
-
-<section class="sec" id="pakete" style="background:var(--white)"><div class="w pk"><div><h2>Klein anfangen, klar entscheiden</h2><p>Sechs Einstiegspakete mit festem Umfang. Danach wissen Sie, was sich lohnt.</p><div class="tabs" role="tablist" aria-label="Einstiegspakete" id="tabs"></div></div><div class="card" id="card" role="tabpanel" aria-live="polite"></div></div></section>
-
-<section class="sec dark faq" id="faq"><div class="w"><h2>Häufige Fragen</h2>
-<details open><summary>Arbeiten Sie nur mit JTL?</summary><p>Nein. JTL-Shop und JTL-Wawi sind ein Schwerpunkt. Wir entwickeln auch für Shopware, Shopify und WooCommerce sowie eigenständige Web- und Mobile-Anwendungen.</p></details>
-<details><summary>Können Sie ein vorhandenes Plugin übernehmen?</summary><p>Ja. Wir prüfen zuerst den Code und die Lizenz. Danach sagen wir Ihnen, ob sich eine Anpassung lohnt oder eine Neuentwicklung sinnvoller ist.</p></details>
-<details><summary>Muss ich schon E-Rechnungen ausstellen?</summary><p>Ab dem 1. Januar 2027 gilt die Pflicht im inländischen B2B-Geschäft für Unternehmen mit mehr als 800.000 Euro Umsatz im Jahr 2026. Ab dem 1. Januar 2028 gilt sie grundsätzlich für alle. Für den Einzelfall fragen Sie bitte Ihre Steuerberatung.</p></details>
-<details><summary>Was passiert mit unseren Daten bei KI-Projekten?</summary><p>Das legen wir vor dem Start gemeinsam fest. Je nach Schutzbedarf läuft das Sprachmodell bei einem Anbieter in der EU oder auf Ihrem eigenen Server.</p></details>
-<details><summary>Wie läuft ein Penetrationstest ab?</summary><p>Wir testen nur mit Ihrer schriftlichen Freigabe und innerhalb des vereinbarten Umfangs. Sie erhalten einen Bericht mit Risiko, Nachweis und empfohlener Lösung je Schwachstelle.</p></details>
-<details><summary>Betreuen Sie uns nach dem Start weiter?</summary><p>Ja. Updates, Backups, Überwachung und Support können Sie als monatliches Paket buchen.</p></details>
+<section class="section" id="commerce"><div class="wrap">
+  <div class="section-head"><div><p class="eyebrow blue">360° E-Commerce</p><h2>Ein vernetztes System statt vieler Insellösungen.</h2></div><p>Wir verbinden die entscheidenden Stationen Ihres digitalen Handels – vom ersten Konzept bis zur laufenden Optimierung.</p></div>
+  <div class="commerce-grid">
+    <article><span class="step-index">01</span><h3>Beratung</h3><p>Ziele, Sortiment und Abläufe klären.</p></article>
+    <article><span class="step-index">02</span><h3>Shop & UX</h3><p>Shop aufbauen, gestalten und optimieren.</p></article>
+    <article><span class="step-index">03</span><h3>Warenwirtschaft</h3><p>JTL-Wawi, Lager und Daten verbinden.</p></article>
+    <article><span class="step-index">04</span><h3>Marktplätze</h3><p>Amazon, eBay und weitere Verkaufskanäle.</p></article>
+    <article><span class="step-index">05</span><h3>Zahlung & Versand</h3><p>Zahlungsarten, Versand und Retouren anbinden.</p></article>
+    <article><span class="step-index">06</span><h3>E-Rechnung</h3><p>XRechnung und ZUGFeRD integrieren.</p></article>
+    <article><span class="step-index">07</span><h3>Wachstum</h3><p>Marketing, SEO und Performance messen.</p></article>
+    <article><span class="step-index">08</span><h3>Betreuung</h3><p>Updates, Monitoring und Weiterentwicklung.</p></article>
+  </div>
+  <a class="text-link section-link" href="e-commerce.html">Mehr über E-Commerce erfahren <span>↗</span></a>
 </div></section>
 
-<footer id="kontakt"><div class="w"><div class="cta"><h2>Was soll Ihr Shop als Nächstes können?</h2><p>Beschreiben Sie kurz Ihr Vorhaben. Wir melden uns mit einer ersten Einschätzung.</p>
-<form id="f"><label for="mail">E-Mail-Adresse<input id="mail" type="email" required placeholder="name@firma.de"></label><label for="topic">Thema<select id="topic"><option>Plugin-Entwicklung</option><option>360° E-Commerce</option><option>Web & Mobile</option><option>UI/UX Design</option><option>KI-Lösungen</option><option>Online-Marketing</option><option>IT-Sicherheit</option><option>Wartung & Support</option></select></label><button class="btn">Anfrage senden</button></form><output id="out"></output></div>
-<div class="cols"><div><b style="font-size:20px">Bresoft</b><p>Plugins, Shops und Prozesse.</p></div><div><b>Angebot</b><ul><li><a href="#plugins">Plugins</a></li><li><a href="#commerce">360° E-Commerce</a></li><li><a href="#leistungen">Leistungen</a></li><li><a href="#pakete">Pakete</a></li></ul></div><div><b>Unternehmen</b><ul><li><a href="#ablauf">Ablauf</a></li><li><a href="#faq">FAQ</a></li><li><a href="#kontakt">Kontakt</a></li></ul></div><div><b>Rechtliches</b><p style="padding-top:6px">Impressum, Datenschutz und AGB folgen vor dem Start.</p></div></div></div></footer>
+<section class="section plugins-section" id="plugins"><div class="wrap">
+  <div class="section-head"><div><p class="eyebrow blue">Bresoft Plugins</p><h2>Erweitern, was Ihr Shop schon kann.</h2></div><p>Individuell entwickelt, sauber integriert und auf langfristige Wartbarkeit ausgelegt.</p></div>
+  <div class="plugin-grid"><article><div class="plugin-glyph">+</div><h3>Eigene Plugins</h3><p>Nach Ihren Anforderungen entwickelt, getestet und dokumentiert.</p></article><article><div class="plugin-glyph">▦</div><h3>Plugin-Katalog</h3><p>Geplant: fertige Erweiterungen mit Versionsinformationen und Dokumentation.</p></article><article><div class="plugin-glyph">↻</div><h3>Updates & Anpassung</h3><p>Vorhandene Plugins erweitern oder für neue Versionen fit machen.</p></article><article><div class="plugin-glyph">◇</div><h3>White Label</h3><p>Entwicklung im Hintergrund für Agenturen, unter Ihrer Marke.</p></article></div>
+  <div class="inline-cta"><div><h3>Ihre Plugin-Idee?</h3><p>Beschreiben Sie, was in Ihrem Shop noch fehlt.</p></div><a class="btn btn-navy" href="#kontakt" data-topic="Plugin-Entwicklung">Plugin-Idee besprechen <span>↗</span></a></div>
+</div></section>
 
-<script>{
-const $=i=>document.getElementById(i),art=(s,b='0 0 150 100')=>`<svg class="art" viewBox="${b}" aria-hidden="true">${s}</svg>`;
-const A={
-plug:'<path d="M75 12l46 24v30L75 90 29 66V36z"/><path d="M29 36l46 24 46-24M75 60v30"/><path class="h" d="M75 26l20 10-20 11-20-11z"/><path class="f" d="M71 36l4-2 4 2-4 2z"/>',
-stack:'<path d="M75 50l46 20-46 20-46-20z"/><path d="M29 54l46 20 46-20M29 38l46 20 46-20"/><path class="h" d="M75 8l46 20-46 20-46-20z"/>',
-fix:'<path d="M20 22h70v56H20zM20 36h70"/><path d="M30 48h34M30 58h24M30 68h40"/><path class="h" d="M126 44a24 24 0 1 1-8-14M120 18v13h-13"/>',
-label:'<rect x="14" y="26" width="52" height="48" rx="4"/><rect x="84" y="26" width="52" height="48" rx="4" stroke-dasharray="4 4"/><path class="h" d="M56 50h38M86 42l8 8-8 8"/><path d="M24 38h18M94 38h0"/>',
-talk:'<path d="M18 18h72v44H44L30 74V62H18z"/><path d="M30 32h46M30 44h30"/><path class="h" d="M104 38h28v34h-10v10l-12-10H70v-4"/>',
-shop:'<path d="M28 42v44h94V42M20 42l12-26h86l12 26z"/><path class="h" d="M20 42a14 14 0 0 0 27 0 14 14 0 0 0 28 0 14 14 0 0 0 28 0 14 14 0 0 0 27 0"/><path d="M40 86V62h22v24M76 62h32v14H76z"/>',
-wawi:'<path d="M18 90V14M132 90V14M18 36h114M18 62h114M18 88h114"/><path class="h" d="M28 18h24v18H28zM84 44h26v18H84z"/><path d="M60 22h18v14H60zM32 48h20v14H32zM56 70h26v18H56zM94 74h20v14H94z"/>',
-market:'<circle class="h" cx="75" cy="50" r="15"/><path d="M62 42L36 26M88 42l26-16M62 58L36 74M88 58l26 16"/><circle cx="28" cy="22" r="10"/><circle cx="122" cy="22" r="10"/><circle cx="28" cy="78" r="10"/><circle cx="122" cy="78" r="10"/>',
-ship:'<path d="M12 28h72v44H12zM84 42h26l22 16v14H84z"/><circle class="h" cx="38" cy="76" r="9"/><circle class="h" cx="106" cy="76" r="9"/><path d="M24 42h30M24 52h20"/>',
-bill:'<path d="M42 8h50l18 18v66H42z"/><path d="M92 8v18h18M54 34h30M54 46h44M54 58h44"/><path class="h" d="M56 76l8 8 16-16"/>',
-grow:'<path d="M16 88h118M28 88V66h16v22M58 88V54h16v34M88 88V40h16v48"/><path class="h" d="M22 50l34-16 26 4 42-26M110 10l14 2-4 14"/>',
-care:'<path d="M75 10l42 14v24c0 24-18 36-42 44-24-8-42-20-42-44V24z"/><path class="h" d="M50 50h14l8-16 10 30 7-14h12"/>',
-web:'<rect x="10" y="14" width="96" height="66" rx="4"/><path d="M10 28h96M28 42L18 52l10 10M50 42l10 10-10 10"/><rect class="h" x="94" y="34" width="38" height="58" rx="6"/><path d="M108 84h10"/>',
-ux:'<rect x="14" y="14" width="80" height="70" rx="3"/><path d="M14 34h80M42 34v50"/><rect class="h" x="54" y="46" width="70" height="28"/><path class="f" d="M50 42h8v8h-8zM120 42h8v8h-8zM50 70h8v8h-8zM120 70h8v8h-8z"/>',
-ai:'<path d="M26 24l48 26M26 50h48M26 76l48-26M74 50l48-26M74 50h48M74 50l48 26"/><circle cx="24" cy="24" r="7"/><circle cx="24" cy="50" r="7"/><circle cx="24" cy="76" r="7"/><circle class="f" cx="75" cy="50" r="13"/><circle cx="124" cy="24" r="7"/><circle cx="124" cy="50" r="7"/><circle cx="124" cy="76" r="7"/>',
-lock:'<rect class="h" x="44" y="44" width="62" height="44" rx="4"/><path d="M56 44V30a19 19 0 0 1 38 0v14M14 20h18M14 20v18M136 20h-18M136 20v18"/><circle class="f" cx="75" cy="62" r="6"/><path d="M75 66v10"/>',
-eye:'<path d="M10 50s24-34 65-34 65 34 65 34-24 34-65 34S10 50 10 50z"/><circle class="h" cx="75" cy="50" r="19"/><circle class="f" cx="75" cy="50" r="7"/>'};
-$('four').innerHTML=[['plug','Eigene Plugins','Nach Ihren Anforderungen entwickelt, getestet und dokumentiert.'],['stack','Fertige Plugins','Sofort einsetzbare Erweiterungen mit Updates und Support.'],['fix','Anpassung und Updates','Vorhandene Plugins für neue Versionen fit machen oder erweitern.'],['label','White Label','Entwicklung im Hintergrund für Agenturen, unter Ihrer Marke.']].map(([a,h,p])=>`<article>${art(A[a])}<h3>${h}</h3><p>${p}</p></article>`).join('');
-$('rail').innerHTML=[['talk','Beratung','Ziele, Sortiment und Abläufe klären. Dann das passende System wählen.'],['shop','Shop','JTL-Shop oder eine andere Plattform einrichten, gestalten und befüllen.'],['wawi','Warenwirtschaft','JTL-Wawi und Lager einrichten, Daten aus dem Altsystem übernehmen.'],['market','Marktplätze','Amazon, eBay und weitere Kanäle mit einem gemeinsamen Bestand.'],['ship','Zahlung und Versand','Zahlungsarten, Versanddienste und Retouren anbinden.'],['bill','E-Rechnung','XRechnung und ZUGFeRD im Ablauf Ihrer Warenwirtschaft.'],['grow','Verkauf','Anzeigen, Produktdaten und Auswertung für messbares Wachstum.'],['care','Betreuung','Updates, Überwachung und Schulung für Ihr Team.']].map(([a,h,p])=>`<li>${art(A[a])}<h3>${h}</h3><p>${p}</p></li>`).join('');
-$('six').innerHTML=[['web','Web & Mobile',['Webanwendungen und Kundenportale','Apps für iOS und Android','Schnittstellen zu ERP und CRM']],['ux','UI/UX Design',['Web- und App-Oberflächen','Amazon A+ Inhalte','Produktseiten, die verkaufen']],['ai','KI-Lösungen',['Wissensassistent für Ihr Team','Automatische Texte und Belege','Sprachmodelle auf eigenem Server']],['grow','Online-Marketing',['Google Ads und Meta Ads','Werbung auf Marktplätzen','SEO und Sichtbarkeit in KI-Suchen']],['lock','IT-Sicherheit',['Penetrationstests mit Bericht','Shop- und Plugin-Prüfung','Behebung und Nachtest']],['care','Wartung & Support',['Updates und Backups','Überwachung und Hosting','Fester Ansprechpartner']]].map(([a,h,l])=>`<article>${art(A[a])}<h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
-$('steps').innerHTML=[['Analyse','Wir sehen uns Systeme, Daten und Abläufe an und halten fest, was wirklich gebraucht wird.',[['Bestandsaufnahme',''],['Shop','JTL-Shop 5'],['Warenwirtschaft','JTL-Wawi'],['Engpass','Lieferzeiten von Hand']]],['Angebot','Sie erhalten Umfang, Termine und Preis schriftlich, bevor wir beginnen.',[['Angebot',''],['Plugin Lieferzeit','enthalten'],['Test und Einrichtung','enthalten'],['Dokumentation','enthalten']]],['Umsetzung','Wir entwickeln in kurzen Etappen. Sie testen jeden Stand in einer eigenen Umgebung.',[['Projektstand',''],['Entwicklung','fertig'],['Testumgebung','bereit'],['Ihre Freigabe','offen']]],['Betreuung','Nach dem Start halten wir das System aktuell und entwickeln es mit Ihnen weiter.',[['Laufender Betrieb',''],['Backup','erstellt'],['Update','geprüft'],['Nächste Idee','eingeplant']]]].map(([h,p,r])=>`<article><div class="t"><h3>${h}</h3><p>${p}</p></div><div class="m"><div class="sheet">${r.map(([a,b])=>`<div>${a}<span>${b}</span></div>`).join('')}</div></div></article>`).join('');
-const P=[['wawi','JTL-Check','Shop und Wawi','Wir prüfen Ihre bestehende JTL-Einrichtung.',['Prüfung von Shop, Wawi und Schnittstellen','Liste der Verbesserungen nach Priorität']],['plug','Plugin-Workshop','Von der Idee zum Plan','Wir machen aus Ihrer Idee ein umsetzbares Konzept.',['Technischer Entwurf','Angebot für die Umsetzung']],['bill','E-Rechnungs-Check','Pflicht ab 2027 und 2028','Wir prüfen, ob Ihre Abläufe bereit sind.',['Empfang und Versand testen','Einrichtungsplan für Ihre Warenwirtschaft']],['ai','KI-Potenzialanalyse','Abläufe automatisieren','Wir finden Aufgaben, bei denen KI wirklich Zeit spart.',['Bewertung Ihrer Abläufe','Vorschlag für ein erstes Pilotprojekt']],['lock','Security-Quickcheck','Risiken erkennen','Ein erster Blick auf die Sicherheit Ihres Shops.',['Basisprüfung mit Ihrer Freigabe','Kurzbericht mit Empfehlungen']],['eye','Barrierefreiheits-Check','Anforderungen des BFSG','Wir prüfen, wie zugänglich Ihr Shop ist.',['Prüfung der wichtigsten Seiten','Liste konkreter Korrekturen']]];
-$('tabs').innerHTML=P.map((x,i)=>`<button role="tab" id="t${i}" aria-controls="card">${x[1]}<small>${x[2]}</small></button>`).join('');
-const show=i=>{const x=P[i];[...$('tabs').children].forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});$('card').setAttribute('aria-labelledby','t'+i);$('card').innerHTML=`<div class="pic">${art(A[x[0]])}</div><h3>${x[1]}</h3><p>${x[3]}</p><ul>${x[4].map(l=>`<li>${l}</li>`).join('')}</ul><a class="btn" href="#kontakt">Paket anfragen</a>`};
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)show([...$('tabs').children].indexOf(b))};
-$('tabs').onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();const i=([...$('tabs').children].indexOf(document.activeElement)+d+P.length)%P.length;show(i);$('t'+i).focus()};show(0);
-const go=d=>$('rail').scrollBy({left:d*306,behavior:'smooth'});$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('rail').onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(e.key==='ArrowRight'?1:-1)}};
-// Code fliegt aus dem Laptop-Bildschirm in den Banner
-const cv=$('code'),cx=cv.getContext('2d'),hero=$('start'),pic=hero.querySelector('img'),txt=hero.querySelector('.txt');
-const S=['<?php','$plugin->install();','const cart = [];','SELECT * FROM artikel','if (stock > 0) {','return price * qty;','await sync(orders);','{foreach $items as $item}','</div>','=> {','git push','npm run build','border-radius: 4px;','function checkout()','import { api }','"status": "ok"','null','});','[ ]','&&','</>','{ }','async','200 OK','ai.ask(frage)','try {','$price','0x1F','<b2b />','new Invoice()'],C=['#f0965f','#ffd9bf','#d9683a','#f3ece5','#ffb68c'],Q=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let W,H,box,T,k,ps=[],run=!Q,vis=true,last=0;
-const rnd=(a,b)=>a+Math.random()*(b-a),src=(x,y)=>[box.x+x*k,box.y+y*k];
-let queue=[];const born=t=>{if(t===0&&queue.length){const q=queue.shift();return{s:q.s,c:'#ffd9bf',x:q.x,y:q.y,a:rnd(185,250)*Math.PI/180,d:rnd(.6,1.1),z:rnd(18,28),r:rnd(-.2,.2),v:.1,t:0}}const small=Math.random()<.35;return{s:S[Math.random()*S.length|0],c:C[Math.random()*C.length|0],x:rnd(715,900),y:rnd(355,490),a:rnd(172,272)*Math.PI/180,d:rnd(.45,1.15),z:small?rnd(8,13):rnd(14,30),r:rnd(-.32,.32),v:rnd(.055,.12),t}};
-// Editor im Bildschirm: tippt Zeile für Zeile, fertige Zeilen fliegen hinaus
-const SRC=`<?php
-namespace Plugin\\bresoft_delivery;
+<section class="section" id="projekte"><div class="wrap">
+  <div class="section-head"><div><p class="eyebrow blue">Anwendungsbeispiele</p><h2>Konkrete Lösungen für alltägliche Herausforderungen.</h2></div><p>So können individuelle Projekte aussehen. Die folgenden Beispiele sind illustrative Szenarien, keine veröffentlichten Kundenreferenzen.</p></div>
+  <div class="case-grid">
+    <article class="case"><div class="case-visual case-ai"><div class="mini-window"><span>Wissensassistent</span><div>Wo finde ich die Produktdaten?</div><p>Relevante Dokumente gefunden.</p><div class="mini-line"></div><div class="mini-line short"></div></div></div><div class="case-copy"><p class="eyebrow blue">Private KI</p><h3>Unternehmenswissen verfügbar machen</h3><p>Interne Dokumente durchsuchen und Antworten für Mitarbeiter mit Quellen vorbereiten.</p></div></article>
+    <article class="case"><div class="case-visual case-erp"><div class="mini-window"><span>Bestellübersicht</span><div class="mini-row">Shop <b>→</b> Warenwirtschaft</div><div class="mini-row">Lager <b>↔</b> Marktplatz</div><div class="mini-row">Versand <b>→</b> Kunde</div></div></div><div class="case-copy"><p class="eyebrow blue">E-Commerce</p><h3>Shop und Warenwirtschaft verbinden</h3><p>Bestände und Bestellungen synchronisieren, damit Informationen zusammenpassen.</p></div></article>
+    <article class="case"><div class="case-visual case-code"><div class="mini-window"><span>Plugin Workflow</span><code>article.stock → check()<br>delivery → calculate()<br>shop → update()</code><div class="mini-line short"></div></div></div><div class="case-copy"><p class="eyebrow blue">Softwareentwicklung</p><h3>Individuelle Shop-Prozesse abbilden</h3><p>Eigene Lieferzeitlogik, Schnittstellen oder Funktionen als wartbare Erweiterung entwickeln.</p></div></article>
+  </div>
+</div></section>
 
-class Bootstrap extends Bootstrapper
-{
-  public function boot($events)
-  {
-    parent::boot($events);
-    $events->listen(
-      'shop.article.loaded',
-      [$this, 'addDelivery']
-    );
-  }
+<section class="section process-section" id="ablauf"><div class="wrap">
+  <div class="section-head"><div><p class="eyebrow blue">Unser Projektablauf</p><h2>Von der Idee zum laufenden System.</h2></div><p>Ein klarer Ablauf, nachvollziehbare Entscheidungen und gemeinsame Freigaben.</p></div>
+  <div class="process-grid">
+    <article><span>01</span><h3>Analyse</h3><p>Systeme, Daten und Bedürfnisse verstehen. Ziele und Anforderungen festhalten.</p></article>
+    <article><span>02</span><h3>Konzept & Angebot</h3><p>Umfang, technische Lösung, Termine und Preis schriftlich abstimmen.</p></article>
+    <article><span>03</span><h3>Umsetzung</h3><p>Entwickeln, in einer Testumgebung prüfen und gemeinsam abnehmen.</p></article>
+    <article><span>04</span><h3>Betreuung</h3><p>Überwachen, aktualisieren und nach Bedarf weiterentwickeln.</p></article>
+  </div>
+</div></section>
 
-  public function addDelivery($args)
-  {
-    $item = $args['article'];
-    $days = $this->stock($item);
-    // Lieferzeit je Artikel
-    $item->delivery = $days;
-    return $item;
-  }
+<section class="section" id="pakete"><div class="wrap packages-grid">
+  <div><p class="eyebrow blue">Einstiegspakete</p><h2>Klein anfangen. Klar entscheiden.</h2><p class="section-description">Wählen Sie einen sinnvollen Einstieg, bevor ein größeres Projekt beginnt.</p>
+    <div class="package-options" id="package-options" aria-label="Einstiegspakete">
+      <button type="button" aria-pressed="true" class="package-option active" data-package="ai">KI-Potenzialanalyse</button>
+      <button type="button" aria-pressed="false" class="package-option" data-package="jtl">JTL-Check</button>
+      <button type="button" aria-pressed="false" class="package-option" data-package="plugin">Plugin-Workshop</button>
+      <button type="button" aria-pressed="false" class="package-option" data-package="invoice">E-Rechnungs-Check</button>
+      <button type="button" aria-pressed="false" class="package-option" data-package="security">Security-Quickcheck</button>
+      <button type="button" aria-pressed="false" class="package-option" data-package="access">Barrierefreiheits-Check</button>
+    </div>
+  </div>
+  <article class="package-detail" aria-live="polite"><p class="eyebrow blue">Ihr nächster Schritt</p><h3 id="package-title">KI-Potenzialanalyse</h3><p id="package-description">Wir identifizieren Aufgaben und Abläufe, bei denen KI sinnvoll unterstützen kann.</p><ul id="package-list"><li>Bewertung Ihrer Arbeitsabläufe</li><li>Vorschlag für ein erstes Pilotprojekt</li></ul><a id="package-cta" href="#kontakt" class="btn btn-navy" data-topic="KI-Potenzialanalyse">Paket anfragen <span>↗</span></a></article>
+</div></section>
 
-  private function stock($item)
-  {
-    if ($item->qty > 0) {
-      return 1;
-    }
-    return $item->supplier + 2;
-  }
-}
+<section class="section faq" id="faq"><div class="wrap faq-grid"><div><p class="eyebrow blue">FAQ</p><h2>Was Sie vor dem Start wissen sollten.</h2></div><div>
+  <details><summary>Arbeiten Sie nur mit JTL?</summary><p>Nein. JTL-Shop und JTL-Wawi sind ein Schwerpunkt. Wir entwickeln auch für Shopware, Shopify, WooCommerce und eigenständige Anwendungen.</p></details>
+  <details><summary>Kann KI auf unserem eigenen Server laufen?</summary><p>Ja, sofern die Anforderungen und Infrastruktur dafür geeignet sind. Wir prüfen die passende Betriebsart, Datenflüsse und Zugriffskontrollen vor dem Projekt.</p></details>
+  <details><summary>Können Sie ein vorhandenes Plugin übernehmen?</summary><p>Wir prüfen Code, Lizenz, Kompatibilität und Wartbarkeit, bevor wir eine Anpassung oder Neuentwicklung empfehlen.</p></details>
+  <details><summary>Wie läuft ein Penetrationstest ab?</summary><p>Nur mit schriftlicher Freigabe und festgelegtem Prüfumfang. Sie erhalten einen Bericht mit Risiken und vorgeschlagenen Maßnahmen.</p></details>
+  <details><summary>Betreuen Sie uns nach dem Start weiter?</summary><p>Updates, Backups, Überwachung und Support können nach Vereinbarung als laufende Betreuung geplant werden.</p></details>
+</div></div></section>
 
-// app.js
-const cart = await load('/cart');
-cart.items.forEach(item => {
-  const box = find(item.id);
-  box.textContent = item.days;
-});
-
-async function askAssistant(text) {
-  const res = await ai.ask(text);
-  return res.answer;
-}`.split('\n'),
-RX=/(\/\/.*|'[^']*'|\$\w+|\b(?:class|extends|public|private|function|return|const|await|async|if|new|namespace|parent)\b|\b\d+\b|\w+(?=\())/g,
-tone=w=>w[0]==='/'?'#a08c80':w[0]==="'"?'#ffd38a':w[0]==='$'?'#ffc4a0':/^\d/.test(w)?'#fff0d8':/^(class|extends|public|private|function|return|const|await|async|if|new|namespace|parent)$/.test(w)?'#ff8a4d':'#ffe3cf',
-CLIP=[[752,351],[942,340],[950,402],[940,407],[925,415],[911,421],[903,429],[899,437],[888,447],[880,459],[874,469],[866,482],[859,492],[850,494],[822,495],[812,493],[804,495],[798,498],[768,499]],ROW=9.8,ROWS=14,FS=7.4;
-let ln=13,col=0,wait=0,clock=0;
-const type=dt=>{clock+=dt;if((wait-=dt)>0)return;col+=dt*30;const l=SRC[ln];if(col>=l.length){const w=l.trim();if(w.length>5&&queue.length<4){const row=Math.min(ln,ROWS-1);queue.push({s:w,x:785+row,y:360+row*ROW})}ln++;col=0;wait=w?rnd(.12,.45):.08;if(ln>=SRC.length){ln=0;wait=1.2}}};
-const editor=()=>{cx.save();cx.beginPath();CLIP.forEach(([x,y],i)=>cx[i?'lineTo':'moveTo'](...src(x,y)));cx.clip();const[ox,oy]=src(757,359.5);cx.transform(k,-.058*k,.098*k,k,ox,oy);cx.font=`500 ${FS}px "Geist Mono",monospace`;cx.textAlign='left';cx.shadowColor='rgba(255,150,80,.55)';cx.shadowBlur=5;const cw=cx.measureText('0').width,first=Math.max(0,ln-ROWS+1);
-for(let i=first;i<=ln;i++){const y=(i-first)*ROW,l=i===ln?SRC[i].slice(0,col|0):SRC[i];if(i===ln){cx.fillStyle='rgba(255,190,140,.13)';cx.fillRect(-6,y-7.2,260,ROW)}let at=0;for(const w of l.split(RX)){if(w){cx.fillStyle=l.slice(at).search(RX)===0||RX.test(w)?tone(w):'#e6d3c6';RX.lastIndex=0;cx.fillText(w,at*cw,y);at+=w.length}}
-if(i===ln&&(wait<=0||clock%1<.55)){cx.fillStyle='#fff';cx.fillRect(l.length*cw+.6,y-6,1.2,7.6)}}cx.restore()};
-const size=()=>{const h=hero.getBoundingClientRect(),i=pic.getBoundingClientRect(),q=txt.getBoundingClientRect(),b=txt.querySelector('.btn').getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=h.width;H=h.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);k=Math.max(i.width/1280,i.height/720);box={x:i.right-h.left-1280*k,y:i.top-h.top+(i.height-720*k)/2};T={r:W>900?W*.5:W,t:W>900?H*.18:0,b:b.bottom-h.top+20};ps=Array.from({length:W>900?95:55},()=>born(Math.random()));draw(0)};
-const soft=(v,a,b)=>Math.max(0,Math.min(1,(v-a)/(b-a)));
-const draw=dt=>{cx.clearRect(0,0,W,H);const[gx,gy]=src(825,430),g=cx.createRadialGradient(gx,gy,0,gx,gy,430*k);g.addColorStop(0,'rgba(240,150,95,.20)');g.addColorStop(1,'rgba(240,150,95,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H);
-if(dt)type(dt);editor();
-for(let i=0;i<ps.length;i++){let p=ps[i];p.t+=p.v*dt;if(p.t>=1)p=ps[i]=born(0);const e=p.t**1.5,[x0,y0]=src(p.x,p.y),R=Math.max(W*.8,H)*p.d,x=x0+Math.cos(p.a)*R*e,y=y0+Math.sin(p.a)*R*.8*e,z=(4+(p.z-4)*Math.min(1,e*1.7))*Math.min(1,.7+W/3600);
-let o=soft(p.t,.03,.2)*(1-soft(p.t,.7,1))*.95;const inside=(1-soft(x,T.r-60,T.r+70))*soft(y,T.t-60,T.t+20)*(1-soft(y,T.b-10,T.b+70));o*=1-.86*inside;const ex=(x-box.x)/k,ey=(y-box.y)/k;o*=1-.93*soft(ex,705,765)*(1-soft(ex,950,970))*soft(ey,322,352)*(1-soft(ey,498,515));if(o<.02)continue;
-cx.save();cx.translate(x,y);cx.rotate(p.r*e);cx.globalAlpha=o;cx.font=`500 ${z.toFixed(1)}px "Geist Mono",monospace`;cx.textAlign='center';cx.fillStyle=p.c;cx.fillText(p.s,0,0);cx.restore()}};
-const tick=n=>{if(run&&vis&&box){draw(Math.min(.05,(n-last)/1000));}last=n;requestAnimationFrame(tick)};
-const ro=new ResizeObserver(size);ro.observe(hero);document.fonts?.ready.then(()=>box&&draw(0));const io=new IntersectionObserver(e=>vis=e[0].isIntersecting);io.observe(hero);requestAnimationFrame(tick);
-const R=['Ihren ganzen E-Commerce','JTL-Shop und JTL-Wawi','eigene Plugins','sinnvolle KI'];let ri=0;setInterval(()=>{if(!run||!vis)return;ri=(ri+1)%4;$('rot').style.opacity=0;setTimeout(()=>{$('rot').textContent=R[ri];$('rot').style.opacity=1},350)},4200);
-const lab=()=>$('stop').textContent=run?'Animation anhalten':'Animation starten';lab();$('stop').onclick=()=>{run=!run;lab()};
-$('f').onsubmit=e=>{e.preventDefault();$('out').textContent='Entwurf: Das Formular ist noch nicht verbunden, es wurde nichts gesendet.'};
-}</script>
-</body></html>
+<section class="section contact" id="kontakt"><div class="wrap contact-grid">
+  <div><p class="eyebrow mint">Kontakt</p><h2>Was möchten Sie als Nächstes digitalisieren?</h2><p>Erzählen Sie uns von Ihrem Vorhaben – ob KI-Pilotprojekt, individuelle Software oder E-Commerce.</p></div>
+  <form class="contact-form" id="contact-form">
+    <div class="form-row"><label>Ihr Name<input name="name" autocomplete="name" required placeholder="Vor- und Nachname"></label><label>Unternehmen<input name="company" autocomplete="organization" placeholder="Firmenname"></label></div>
+    <label>E-Mail-Adresse<input type="email" name="email" autocomplete="email" required placeholder="name@firma.de"></label>
+    <label>Worum geht es?<select name="topic" id="topic"><option>KI & Automatisierung</option><option>Softwareentwicklung</option><option>360° E-Commerce</option><option>Plugin-Entwicklung</option><option>UI/UX Design</option><option>Online-Marketing</option><option>IT-Sicherheit</option><option>Wartung & Support</option><option>KI-Potenzialanalyse</option><option>JTL-Check</option><option>Plugin-Workshop</option><option>E-Rechnungs-Check</option><option>Security-Quickcheck</option><option>Barrierefreiheits-Check</option><option>Sonstiges</option></select></label>
+    <label>Ihr Projekt<textarea name="message" rows="4" required placeholder="Beschreiben Sie kurz, was Sie erreichen möchten."></textarea></label>
+    <p class="form-disclaimer">Vorschau: Das Formular ist noch nicht mit einem Empfänger verbunden. Sie können einen Anfrageentwurf erstellen und kopieren; es werden keine Daten übertragen.</p>
+    <button type="submit" class="btn btn-primary">Anfrageentwurf erstellen <span>↗</span></button>
+    <div id="form-output" hidden><label>Ihr Anfrageentwurf<textarea id="draft" rows="6" readonly></textarea></label><button type="button" id="copy-draft" class="btn btn-outline">Entwurf kopieren</button><p id="form-status" role="status"></p></div>
+  </form>
+</div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="footer-grid"><div><a class="brand" href="#start"><img src="logo.webp" width="183" height="72" alt="Bresoft"></a><p>KI. Software. E-Commerce.</p></div><div><h3>Lösungen</h3><a href="ki-automatisierung.html">KI & Automatisierung</a><a href="softwareentwicklung.html">Softwareentwicklung</a><a href="e-commerce.html">E-Commerce</a><a href="#plugins">Plugins</a></div><div><h3>Unternehmen</h3><a href="#projekte">Anwendungsbeispiele</a><a href="#ablauf">Projektablauf</a><a href="#pakete">Einstiegspakete</a><a href="#faq">FAQ</a><a href="#kontakt">Kontakt</a></div><div><h3>Rechtliches</h3><a href="impressum.html">Impressum (Entwurf)</a><a href="datenschutz.html">Datenschutz (Entwurf)</a></div></div>
+  <div class="footer-bottom"><span>© Bresoft</span><span>Website-Entwurf · Noch nicht zur Veröffentlichung</span><a href="#start">Nach oben ↑</a></div>
+</div></footer>
+</body>
+</html>
